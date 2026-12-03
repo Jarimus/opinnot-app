@@ -7,16 +7,16 @@
     <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
     <link rel="stylesheet" href="custom.css">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <title>Yto-app</title>
+    <title>Opinnot-app</title>
 </head>
 <body>
   <header>
-    <h1>YTO-app</h1>
+    <h1>Opinnot-app</h1>
   </header>
   <main>
       <dialog id="infoPopup">
       <p>
-          Tällä sivulla voit seurata yto-opintojesi etenemistä.
+          Tällä sivulla voit seurata opintojesi etenemistä.
           Tiedot tallentuvat paikallisesti selaimeen.
             Mitään tietoja ei välitetä muualle.
         </p>
@@ -25,8 +25,26 @@
         <button id="dontShowAgain">Älä näytä jatkossa</button>
     </dialog>
 
-    <p id="mandatorySummary"></p>
-    <p id="electiveSummary"></p>
+    <details>
+        <summary>Ammatilliset opinnot</summary>
+        <div id="vocationalProgramPicker">
+            <label for="vocationalProgramSelect">Tutkinto</label>
+            <select id="vocationalProgramSelect">
+                <option value="">Valitse tutkinto</option>
+                <option value="nyo">Nuoriso- ja yhteisöohjaaja</option>
+                <option value="lao">Lastenohjaaja</option>
+            </select>
+        </div>
+        <table id="vocationalCourseTable" hidden>
+            <thead>
+                <tr>
+                    <th>Tutkinnon osan nimi</th>
+                    <th>Arvosana</th>
+                </tr>
+            </thead>
+            <tbody id="vocationalsTable"></tbody>
+        </table>
+    </details>
 
     <details>
         <summary>Viestintä ja vuorovaikutus</summary>
@@ -85,6 +103,12 @@
         <summary>Asetukset</summary>
         <button id="resetProgressBtn">Nollaa tiedot</button>
         <button id="theme-toggle">☀️</button>
+    </details>
+
+    <details>
+        <summary>Koonti</summary>
+        <p id="mandatorySummary"></p>
+        <p id="electiveSummary"></p>
     </details>
   </main>
 

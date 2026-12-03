@@ -3,7 +3,78 @@ const CATEGORY_SCIENCES = "sciences";
 const CATEGORY_SOCIAL_STUDIES = "social_studies";
 const MANDATORY_COURSES_KEY = "mandatory";
 const ELECTIVE_COURSES_KEY = "elective"
+const VOCATIONAL_PROGRAM_KEY = "vocationalProgram";
+const NYO_MANDATORY_KEY = "nyoMandatory";
+const LAO_MANDATORY_KEY = "laoMandatory";
 const GRADES = ["", "Palautettu", "Valmis", "T1", "T2", "H3", "H4", "K5"];
+
+
+const NYO_MANDATORY = JSON.parse(localStorage.getItem(NYO_MANDATORY_KEY)) ?? [
+    {
+        "name": "Ammatillinen kohtaaminen kasvatus- ja ohjausalalla",
+        "id": "nyo1",
+        "grade": "",
+        "osp": 20
+    },
+    {
+        "name": "Yksilön, ryhmän ja yhteisön ohjaaminen",
+        "id": "nyo2",
+        "grade": "",
+        "osp": 35
+    },
+    {
+        "name": "Nuoren kasvun ja hyvinvoinnin edistäminen",
+        "id": "nyo3",
+        "grade": "",
+        "osp": 30
+    },
+    {
+        "name": "Osallisuuden tukeminen ja sosiaalinen vahvistaminen",
+        "id": "nyo4",
+        "grade": "",
+        "osp": 30
+    }
+]
+
+const LAO_MANDATORY = JSON.parse(localStorage.getItem(LAO_MANDATORY_KEY)) ?? [
+    {
+        "name": "Ammatillinen kohtaaminen kasvatus- ja ohjausalalla",
+        "id": "lao1",
+        "grade": "",
+        "osp": 20
+    },
+    {
+        "name": "Lapsen kasvun, hyvinvoinnin ja oppimisen edistäminen",
+        "id": "lao2",
+        "grade": "",
+        "osp": 40
+    },
+    {
+        "name": "Varhaiskasvatuksen pedagogisen toiminnan toteuttaminen",
+        "id": "lao3",
+        "grade": "",
+        "osp": 35
+    },
+    {
+        "name": "Perheiden kanssa toimiminen ja monialainen yhteistyö",
+        "id": "lao4",
+        "grade": "",
+        "osp": 20
+    }
+]
+
+const VOCATIONAL_PROGRAMS = {
+    nyo: {
+        label: "Nuoriso- ja yhteisöohjaaja",
+        courses: NYO_MANDATORY,
+        storageKey: NYO_MANDATORY_KEY
+    },
+    lao: {
+        label: "Lastenohjaaja",
+        courses: LAO_MANDATORY,
+        storageKey: LAO_MANDATORY_KEY
+    }
+};
 
 const MANDATORY_COURSES = JSON.parse(localStorage.getItem(MANDATORY_COURSES_KEY)) ?? [
     {
@@ -187,7 +258,7 @@ const ELECTIVE_COURSES = JSON.parse(localStorage.getItem(ELECTIVE_COURSES_KEY)) 
     },
 ];
 
-function addCourseToTable(tableID, course) {
+function addCourseToTable(tableID, course, storageKey = MANDATORY_COURSES_KEY, courses = MANDATORY_COURSES) {
     const courseTable = document.getElementById(tableID)
     // Insert a new row into the table
     const row =courseTable.insertRow();
@@ -201,7 +272,7 @@ function addCourseToTable(tableID, course) {
     // Add an event listener to the dropdown menu that stores grade to local storage
     select.addEventListener("change", () => {
         course.grade = select.value;
-        localStorage.setItem(MANDATORY_COURSES_KEY, JSON.stringify(MANDATORY_COURSES));
+        localStorage.setItem(storageKey, JSON.stringify(courses));
         calculateTotals();
     });
     // Attach grades as options to the menu
@@ -291,12 +362,56 @@ function populateTables() {
    
 }
 
+function populateVocationalsTable() {
+    const programSelect = document.getElementById("vocationalProgramSelect");
+    const programPicker = document.getElementById("vocationalProgramPicker");
+    const courseTable = document.getElementById("vocationalCourseTable");
+    const savedProgram = localStorage.getItem(VOCATIONAL_PROGRAM_KEY);
+    const initialProgram = VOCATIONAL_PROGRAMS[savedProgram] ? savedProgram : "";
+
+    if (!initialProgram) {
+        localStorage.removeItem(VOCATIONAL_PROGRAM_KEY);
+    }
+    programSelect.value = initialProgram;
+
+    function renderCourses(programKey) {
+        const vocationalTable = document.getElementById("vocationalsTable");
+        vocationalTable.innerHTML = "";
+
+        const program = VOCATIONAL_PROGRAMS[programKey];
+        programPicker.hidden = Boolean(program);
+        courseTable.hidden = !program;
+
+        if (!program) {
+            return;
+        }
+
+        program.courses.forEach(course => {
+            addCourseToTable("vocationalsTable", course, program.storageKey, program.courses);
+        });
+    }
+
+    programSelect.addEventListener("change", () => {
+        if (programSelect.value) {
+            localStorage.setItem(VOCATIONAL_PROGRAM_KEY, programSelect.value);
+        } else {
+            localStorage.removeItem(VOCATIONAL_PROGRAM_KEY);
+        }
+        renderCourses(programSelect.value);
+    });
+
+    renderCourses(initialProgram);
+}
+
 function configureResetButton() {
     const resetProgressButton = document.getElementById("resetProgressBtn");
     resetProgressButton.addEventListener("click", (e) => {
         if (confirm("Nollataanko kaikki kurssitiedot?")) {
             localStorage.removeItem(MANDATORY_COURSES_KEY);
             localStorage.removeItem(ELECTIVE_COURSES_KEY);
+            localStorage.removeItem(VOCATIONAL_PROGRAM_KEY);
+            localStorage.removeItem(NYO_MANDATORY_KEY);
+            localStorage.removeItem(LAO_MANDATORY_KEY);
             calculateTotals();
             location.reload();
         }

@@ -4,6 +4,8 @@ showInfoPopup();
 
 populateTables();
 
+populateVocationalsTable();
+
 configureResetButton();
 
 calculateTotals();
