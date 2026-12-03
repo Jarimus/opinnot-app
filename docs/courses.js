@@ -423,6 +423,7 @@ function addCourseToTable(tableID, course, storageKey = MANDATORY_COURSES_KEY, c
     const courseTable = document.getElementById(tableID)
     const row =courseTable.insertRow();
     const courseCell = row.insertCell();
+    courseCell.classList.add("name-column");
     courseCell.textContent = course.name;
     const ospCell = row.insertCell();
     ospCell.classList.add("osp-column");
@@ -510,11 +511,15 @@ function populateTables() {
 
 function addVocationalCourseToTable(course, storageKey, courses) {
     const row = document.getElementById("vocationalsTable").insertRow();
-    row.insertCell().textContent = course.name;
+    const courseName = row.insertCell()
+    courseName.classList.add("name-column")
+    courseName.textContent = course.name;
     const ospCell = row.insertCell();
     ospCell.classList.add("osp-column");
     ospCell.textContent = course.osp;
-    row.insertCell().appendChild(createGradeSelect(course, storageKey, courses));
+    const gradeCell = row.insertCell()
+    gradeCell.classList.add("grade-column");
+    gradeCell.appendChild(createGradeSelect(course, storageKey, courses));
 }
 
 function addVocationalElectiveToTable(course, storageKey, courses) {

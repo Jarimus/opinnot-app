@@ -2,18 +2,25 @@ table {
     margin: 30px auto;
 }
 
-.osp-column {
-  width: auto;
-  white-space: nowrap;
+.name-column {
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
-.grade-column {
-  width: auto;
-  white-space: nowrap;
+.osp-column {
+  width: min-content;
+  text-align: center;
 }
 
 .osp-column input {
-  width: 4rem;
+  width: 2.5rem;
+  text-align: center;
+}
+
+.grade-column select {
+  min-width: auto;
+  max-width: auto;
+  text-align: center;
 }
 
 .ospSelect {

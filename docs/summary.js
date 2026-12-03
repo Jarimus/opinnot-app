@@ -23,11 +23,11 @@ function calculateTotals() {
     }
 
     vocationalSummary = document.getElementById("vocationalSummary");
-    vocationalSummary.textContent = `Ammatillisia opintoja suoritettu: ${completedVocationalOsp} / 145 osp`;
+    vocationalSummary.textContent = `Ammatilliset opinnot: ${completedVocationalOsp} / 145 osp`;
 
     mandatorySummary = document.getElementById("mandatorySummary");
-    mandatorySummary.textContent = `Pakollisia ytoja suoritettu: ${completedMandatoryOsp} / 26 osp`;
+    mandatorySummary.textContent = `Pakolliset ytot: ${completedMandatoryOsp} / 26 osp`;
 
     electiveSummary = document.getElementById("electiveSummary");
-    electiveSummary.textContent = `Valinnaisia ytoja suoritettu: ${completedElectiveOsp} / 9 osp`;
+    electiveSummary.textContent = `Valinnaiset ytot: ${completedElectiveOsp} / 9 osp`;
 }
