@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+    <link rel="stylesheet" href="custom.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <title>Yto-app</title>
+</head>
+<body>
+  <header>
+    <h1>YTO-app</h1>
+  </header>
+  <main>
+      <dialog id="infoPopup">
+      <p>
+          Tällä sivulla voit seurata yto-opintojesi etenemistä.
+          Tiedot tallentuvat paikallisesti selaimeen.
+            Mitään tietoja ei välitetä muualle.
+        </p>
+    
+        <button id="closePopup">Sulje</button>
+        <button id="dontShowAgain">Älä näytä jatkossa</button>
+    </dialog>
+
+    <p id="mandatorySummary"></p>
+    <p id="electiveSummary"></p>
+
+    <details>
+        <summary>Viestintä ja vuorovaikutus</summary>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kurssin nimi</th>
+                    <th>Arvosana</th>
+                </tr>
+            </thead>
+            <tbody id="communicationsTable"></tbody>
+        </table>
+    </details>
+
+    <details>
+        <summary>Matemaattis-luonnontieteelliset</summary>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kurssin nimi</th>
+                    <th>Arvosana</th>
+                </tr>
+            </thead>
+            <tbody id="sciencesTable"></tbody>
+        </table>
+    </details>
+
+    <details>
+        <summary>Yhteiskunta- ja työelämäosaaminen</summary>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kurssin nimi</th>
+                    <th>Arvosana</th>
+                </tr>
+            </thead>
+            <tbody id="socialStudiesTable"></tbody>
+        </table>
+    </details>
+
+    <details>
+        <summary>Valinnaiskurssit</summary>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kurssin nimi</th>
+                    <th>Osp</th>
+                    <th>Arvosana</th>
+                </tr>
+            </thead>
+            <tbody id="electiveCourseTableBody"></tbody>
+        </table>
+    </details>
+
+    <details>
+        <summary>Asetukset</summary>
+        <button id="resetProgressBtn">Nollaa tiedot</button>
+        <button id="theme-toggle">☀️</button>
+    </details>
+  </main>
+
+  <footer>
+    <p>Tekijä: Jari Ahonen</p>
+  </footer>
+</body>
+</html>
+<script src="data_theme.js"></script>
+<script src="info.js"></script>
+<script src="courses.js"></script>
+<script src="summary.js"></script>
+<script src="index.js"></script>
