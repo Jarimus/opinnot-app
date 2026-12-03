@@ -459,6 +459,7 @@ function populateTables() {
         const row = electiveCourseTable.insertRow();
         // Add cell for course name
         const courseCell = row.insertCell();
+        courseCell.classList.add("name-column");
         const inputField = document.createElement("input");
         courseCell.appendChild(inputField);
         inputField.placeholder = "-";
@@ -524,8 +525,8 @@ function addVocationalCourseToTable(course, storageKey, courses) {
 
 function addVocationalElectiveToTable(course, storageKey, courses) {
     const row = document.getElementById("vocationalsTable").insertRow();
-
     const nameCell = row.insertCell();
+    nameCell.classList.add("name-column");
     const nameInput = document.createElement("input");
     nameInput.placeholder = "-";
     nameInput.value = course.name;
