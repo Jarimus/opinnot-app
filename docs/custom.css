@@ -2,6 +2,20 @@ table {
     margin: 30px auto;
 }
 
+.osp-column {
+  width: auto;
+  white-space: nowrap;
+}
+
+.grade-column {
+  width: auto;
+  white-space: nowrap;
+}
+
+.osp-column input {
+  width: 4rem;
+}
+
 .ospSelect {
   width: auto;
 }

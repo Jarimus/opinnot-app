@@ -27,23 +27,17 @@
 
     <details>
         <summary>Ammatilliset opinnot</summary>
-        <div id="vocationalProgramPicker">
-            <label for="vocationalProgramSelect">Tutkinto</label>
-            <select id="vocationalProgramSelect">
-                <option value="">Valitse tutkinto</option>
-                <option value="nyo">Nuoriso- ja yhteisöohjaaja</option>
-                <option value="lao">Lastenohjaaja</option>
-            </select>
-        </div>
         <table id="vocationalCourseTable" hidden>
             <thead>
                 <tr>
                     <th>Tutkinnon osan nimi</th>
+                    <th class="osp-column">Osp</th>
                     <th>Arvosana</th>
                 </tr>
             </thead>
             <tbody id="vocationalsTable"></tbody>
         </table>
+        <div id="noVocationSelected">Valitse asetuksista tutkintosi.</div>
     </details>
 
     <details>
@@ -52,6 +46,7 @@
             <thead>
                 <tr>
                     <th>Kurssin nimi</th>
+                    <th class="osp-column">Osp</th>
                     <th>Arvosana</th>
                 </tr>
             </thead>
@@ -65,6 +60,7 @@
             <thead>
                 <tr>
                     <th>Kurssin nimi</th>
+                    <th class="osp-column">Osp</th>
                     <th>Arvosana</th>
                 </tr>
             </thead>
@@ -78,6 +74,7 @@
             <thead>
                 <tr>
                     <th>Kurssin nimi</th>
+                    <th class="osp-column">Osp</th>
                     <th>Arvosana</th>
                 </tr>
             </thead>
@@ -91,24 +88,35 @@
             <thead>
                 <tr>
                     <th>Kurssin nimi</th>
-                    <th>Osp</th>
+                    <th class="osp-column">Osp</th>
                     <th>Arvosana</th>
                 </tr>
             </thead>
             <tbody id="electiveCourseTableBody"></tbody>
         </table>
     </details>
+    
+    <details>
+        <summary>Koonti</summary>
+        <p id="vocationalSummary"></p>
+        <p id="mandatorySummary"></p>
+        <p id="electiveSummary"></p>
+    </details>
 
     <details>
         <summary>Asetukset</summary>
         <button id="resetProgressBtn">Nollaa tiedot</button>
         <button id="theme-toggle">☀️</button>
-    </details>
-
-    <details>
-        <summary>Koonti</summary>
-        <p id="mandatorySummary"></p>
-        <p id="electiveSummary"></p>
+         <div id="vocationalProgramPicker">
+            <label for="vocationalProgramSelect">Tutkinto</label>
+            <select id="vocationalProgramSelect">
+                <option value="">Valitse tutkinto</option>
+                <option value="nyo">Nuoriso- ja yhteisöohjaaja</option>
+                <option value="lao">Lastenohjaaja</option>
+                <option value="sote">Lähihoitaja</option>
+                <option value="hika">Hius- ja kauneusala</option>
+            </select>
+        </div>
     </details>
   </main>
 

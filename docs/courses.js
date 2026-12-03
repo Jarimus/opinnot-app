@@ -6,8 +6,55 @@ const ELECTIVE_COURSES_KEY = "elective"
 const VOCATIONAL_PROGRAM_KEY = "vocationalProgram";
 const NYO_MANDATORY_KEY = "nyoMandatory";
 const LAO_MANDATORY_KEY = "laoMandatory";
+const NYO_ELECTIVE_KEY = "nyoElective";
+const LAO_ELECTIVE_KEY = "laoElective";
+const SOTE_MANDATORY_KEY = "soteMandatory";
+const SOTE_ELECTIVE_KEY = "soteElective";
+const HIKA_MANDATORY_KEY = "hikaMandatory";
+const HIKA_ELECTIVE_KEY = "hikaElective";
 const GRADES = ["", "Palautettu", "Valmis", "T1", "T2", "H3", "H4", "K5"];
 
+const HIKA_MANDATORY = JSON.parse(localStorage.getItem(NYO_MANDATORY_KEY)) ?? [
+    {
+        "name": "Hius- ja kauneudenhoitoalan asiakaspalvelu ja myyntityö",
+        "id": "hika1",
+        "grade": "",
+        "osp": 10
+    },
+    {
+        "name": "Hyvinvoinnin ja toimintakyvyn edistäminen",
+        "id": "hika2",
+        "grade": "",
+        "osp": 10
+    },
+]
+
+const SOTE_MANDATORY = JSON.parse(localStorage.getItem(NYO_MANDATORY_KEY)) ?? [
+    {
+        "name": "Asiakkaan kohtaaminen ja ohjaaminen",
+        "id": "sote1",
+        "grade": "",
+        "osp": 20
+    },
+    {
+        "name": "Hyvinvoinnin ja toimintakyvyn edistäminen",
+        "id": "sote2",
+        "grade": "",
+        "osp": 25
+    },
+    {
+        "name": "Lääkehoito lähihoitajan vastuualueella",
+        "id": "sote3",
+        "grade": "",
+        "osp": 10
+    },
+    {
+        "name": "Osaamisalan pakolliset tutkinnon osat",
+        "id": "sote4",
+        "grade": "",
+        "osp": 60
+    }
+]
 
 const NYO_MANDATORY = JSON.parse(localStorage.getItem(NYO_MANDATORY_KEY)) ?? [
     {
@@ -63,16 +110,113 @@ const LAO_MANDATORY = JSON.parse(localStorage.getItem(LAO_MANDATORY_KEY)) ?? [
     }
 ]
 
+const NYO_ELECTIVES = JSON.parse(localStorage.getItem(NYO_ELECTIVE_KEY)) ?? [
+    {
+        "name": "",
+        "id": "nyoElective1",
+        "grade": "",
+        "osp": ""
+    },
+    {
+        "name": "",
+        "id": "nyoElective2",
+        "grade": "",
+        "osp": ""
+    }
+]
+
+const LAO_ELECTIVES = JSON.parse(localStorage.getItem(LAO_ELECTIVE_KEY)) ?? [
+    {
+        "name": "",
+        "id": "laoElective1",
+        "grade": "",
+        "osp": ""
+    },
+    {
+        "name": "",
+        "id": "laoElective2",
+        "grade": "",
+        "osp": ""
+    }
+]
+
+const SOTE_ELECTIVES = JSON.parse(localStorage.getItem(LAO_ELECTIVE_KEY)) ?? [
+    {
+        "name": "",
+        "id": "soteElective1",
+        "grade": "",
+        "osp": ""
+    },
+    {
+        "name": "",
+        "id": "soteElective2",
+        "grade": "",
+        "osp": ""
+    },
+    {
+        "name": "",
+        "id": "soteElective3",
+        "grade": "",
+        "osp": ""
+    }
+]
+
+const HIKA_ELECTIVES = JSON.parse(localStorage.getItem(LAO_ELECTIVE_KEY)) ?? [
+    {
+        "name": "",
+        "id": "hikaElective1",
+        "grade": "",
+        "osp": ""
+    },
+    {
+        "name": "",
+        "id": "hikaElective2",
+        "grade": "",
+        "osp": ""
+    },
+    {
+        "name": "",
+        "id": "hikaElective3",
+        "grade": "",
+        "osp": ""
+    },
+    {
+        "name": "",
+        "id": "hikaElective4",
+        "grade": "",
+        "osp": ""
+    }
+]
+
 const VOCATIONAL_PROGRAMS = {
     nyo: {
         label: "Nuoriso- ja yhteisöohjaaja",
         courses: NYO_MANDATORY,
-        storageKey: NYO_MANDATORY_KEY
+        storageKey: NYO_MANDATORY_KEY,
+        electives: NYO_ELECTIVES,
+        electiveStorageKey: NYO_ELECTIVE_KEY
     },
     lao: {
         label: "Lastenohjaaja",
         courses: LAO_MANDATORY,
-        storageKey: LAO_MANDATORY_KEY
+        storageKey: LAO_MANDATORY_KEY,
+        electives: LAO_ELECTIVES,
+        electiveStorageKey: LAO_ELECTIVE_KEY
+    },
+    sote: {
+        label: "Lähihoitaja",
+        courses: SOTE_MANDATORY,
+        storageKey: SOTE_MANDATORY_KEY,
+        electives: SOTE_ELECTIVES,
+        electiveStorageKey: SOTE_ELECTIVE_KEY
+    },
+    hika: {
+        label: "Hius- ja kauneusala",
+        courses: HIKA_MANDATORY,
+        storageKey: HIKA_MANDATORY_KEY,
+        electives: HIKA_ELECTIVES,
+        electiveStorageKey: HIKA_ELECTIVE_KEY
+
     }
 };
 
@@ -258,33 +402,34 @@ const ELECTIVE_COURSES = JSON.parse(localStorage.getItem(ELECTIVE_COURSES_KEY)) 
     },
 ];
 
-function addCourseToTable(tableID, course, storageKey = MANDATORY_COURSES_KEY, courses = MANDATORY_COURSES) {
-    const courseTable = document.getElementById(tableID)
-    // Insert a new row into the table
-    const row =courseTable.insertRow();
-    // Add a cell with the name of the group
-    const courseCell = row.insertCell();
-    courseCell.textContent = course.name;
-    // Add a cell for the grade
-    const gradeCell = row.insertCell();
-    // Create dropdown menu for the grade column
+function createGradeSelect(course, storageKey, courses) {
     const select = document.createElement("select");
-    // Add an event listener to the dropdown menu that stores grade to local storage
     select.addEventListener("change", () => {
         course.grade = select.value;
         localStorage.setItem(storageKey, JSON.stringify(courses));
         calculateTotals();
     });
-    // Attach grades as options to the menu
     GRADES.forEach(grade => {
         const option = document.createElement("option");
         option.value = grade;
         option.textContent = grade;
         select.appendChild(option);
     });
-    // Append the dropdown menu to the grade column
-    gradeCell.appendChild(select);
     select.value = course.grade;
+    return select;
+}
+
+function addCourseToTable(tableID, course, storageKey = MANDATORY_COURSES_KEY, courses = MANDATORY_COURSES) {
+    const courseTable = document.getElementById(tableID)
+    const row =courseTable.insertRow();
+    const courseCell = row.insertCell();
+    courseCell.textContent = course.name;
+    const ospCell = row.insertCell();
+    ospCell.classList.add("osp-column");
+    ospCell.textContent = course.osp;
+    const gradeCell = row.insertCell();
+    gradeCell.classList.add("grade-column");
+    gradeCell.appendChild(createGradeSelect(course, storageKey, courses));
 }
 
 function populateTables() {
@@ -322,6 +467,7 @@ function populateTables() {
         })
         // Add cell for osp (default 1.5)
         const ospCell = row.insertCell();
+        ospCell.classList.add("osp-column");
         const ospSelect = document.createElement("select");
         ospSelect.classList.add('ospSelect');
         [1, 1.5, 3].forEach(osp => {
@@ -362,9 +508,50 @@ function populateTables() {
    
 }
 
+function addVocationalCourseToTable(course, storageKey, courses) {
+    const row = document.getElementById("vocationalsTable").insertRow();
+    row.insertCell().textContent = course.name;
+    const ospCell = row.insertCell();
+    ospCell.classList.add("osp-column");
+    ospCell.textContent = course.osp;
+    row.insertCell().appendChild(createGradeSelect(course, storageKey, courses));
+}
+
+function addVocationalElectiveToTable(course, storageKey, courses) {
+    const row = document.getElementById("vocationalsTable").insertRow();
+
+    const nameCell = row.insertCell();
+    const nameInput = document.createElement("input");
+    nameInput.placeholder = "-";
+    nameInput.value = course.name;
+    nameInput.addEventListener("input", () => {
+        course.name = nameInput.value;
+        localStorage.setItem(storageKey, JSON.stringify(courses));
+    });
+    nameCell.appendChild(nameInput);
+
+    const ospCell = row.insertCell();
+    ospCell.classList.add("osp-column");
+    const ospInput = document.createElement("input");
+    ospInput.type = "number";
+    ospInput.min = "0";
+    ospInput.step = "0.5";
+    ospInput.placeholder = "-";
+    ospInput.value = course.osp;
+    ospInput.addEventListener("input", () => {
+        course.osp = ospInput.value;
+        localStorage.setItem(storageKey, JSON.stringify(courses));
+        calculateTotals();
+    });
+    ospCell.appendChild(ospInput);
+
+    const gradeCell = row.insertCell();
+    gradeCell.appendChild(createGradeSelect(course, storageKey, courses));
+}
+
 function populateVocationalsTable() {
+    const noVocationInfoText = document.getElementById("noVocationSelected");
     const programSelect = document.getElementById("vocationalProgramSelect");
-    const programPicker = document.getElementById("vocationalProgramPicker");
     const courseTable = document.getElementById("vocationalCourseTable");
     const savedProgram = localStorage.getItem(VOCATIONAL_PROGRAM_KEY);
     const initialProgram = VOCATIONAL_PROGRAMS[savedProgram] ? savedProgram : "";
@@ -379,7 +566,7 @@ function populateVocationalsTable() {
         vocationalTable.innerHTML = "";
 
         const program = VOCATIONAL_PROGRAMS[programKey];
-        programPicker.hidden = Boolean(program);
+        noVocationInfoText.hidden = Boolean(program);
         courseTable.hidden = !program;
 
         if (!program) {
@@ -387,7 +574,10 @@ function populateVocationalsTable() {
         }
 
         program.courses.forEach(course => {
-            addCourseToTable("vocationalsTable", course, program.storageKey, program.courses);
+            addVocationalCourseToTable(course, program.storageKey, program.courses);
+        });
+        program.electives.forEach(course => {
+            addVocationalElectiveToTable(course, program.electiveStorageKey, program.electives);
         });
     }
 
@@ -398,6 +588,7 @@ function populateVocationalsTable() {
             localStorage.removeItem(VOCATIONAL_PROGRAM_KEY);
         }
         renderCourses(programSelect.value);
+        calculateTotals();
     });
 
     renderCourses(initialProgram);
@@ -412,6 +603,8 @@ function configureResetButton() {
             localStorage.removeItem(VOCATIONAL_PROGRAM_KEY);
             localStorage.removeItem(NYO_MANDATORY_KEY);
             localStorage.removeItem(LAO_MANDATORY_KEY);
+            localStorage.removeItem(NYO_ELECTIVE_KEY);
+            localStorage.removeItem(LAO_ELECTIVE_KEY);
             calculateTotals();
             location.reload();
         }

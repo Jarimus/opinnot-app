@@ -12,9 +12,9 @@ Opinnot-app is a small, build-free static web app (UI in Finnish) for tracking v
 - `docs/index.html` loads plain global scripts in a fixed order: `data_theme.js` → `info.js` → `courses.js` → `summary.js` → `index.js`. Do not reorder; later files call globals defined by earlier ones.
 - Scripts are not ES modules. Avoid `import`/`export` unless you also switch the tags to `type="module"` and re-verify load order.
 - `courses.js` holds default course data, table rendering, grade/name persistence, the vocational program selector, and reset. `summary.js` computes totals. `index.js` is the entrypoint that wires everything together.
-- The vocational picker is shown only while no program is selected; choosing `nyo`/`lao` hides it and shows the course table. Changing programs requires "Nollaa tiedot", which clears the selection. Both programs' course grades persist independently.
-- All persistence is browser `localStorage` under keys `mandatory`, `elective`, `vocationalProgram`, `nyoMandatory`, `laoMandatory`, `data-theme`, and `hideInfoPopup`. There is no backend and no network calls.
-- Stored course data overrides the defaults in `courses.js`, so changing defaults does not update returning users. "Nollaa tiedot" removes course/program data (`mandatory`, `elective`, `vocationalProgram`, `nyoMandatory`, `laoMandatory`) but not theme/popup preferences.
+- The vocational table shows the selected program's mandatory courses followed by two editable elective rows (name, osp, grade). Until a program is selected, the table is hidden and a prompt points to the picker in "Asetukset".
+- All persistence is browser `localStorage` under keys `mandatory`, `elective`, `vocationalProgram`, `nyoMandatory`, `laoMandatory`, `nyoElective`, `laoElective`, `data-theme`, and `hideInfoPopup`. There is no backend and no network calls.
+- Stored course data overrides the defaults in `courses.js`, so changing defaults does not update returning users. "Nollaa tiedot" removes course/program data (`mandatory`, `elective`, `vocationalProgram`, `nyoMandatory`, `laoMandatory`, `nyoElective`, `laoElective`) but not theme/popup preferences.
 
 ## Conventions / gotchas
 
