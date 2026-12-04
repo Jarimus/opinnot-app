@@ -2,22 +2,30 @@ table {
     margin: 30px auto;
 }
 
+input {
+  margin: 0;
+}
+
 .name-column {
   overflow-wrap: anywhere;
   text-align: center;
 }
 
+.name-column input {
+  width: 100%;
+}
+
 .osp-column {
+  text-align: center;
   width: min-content;
-  text-align: center;
 }
 
-.osp-column input {
-  width: 2.5rem;
-  text-align: center;
+.osp-column > input {
+  margin: 0 auto;
+  min-width: auto;
 }
 
-.grade-column select {
+.grade-column {
   min-width: auto;
   max-width: auto;
   text-align: center;

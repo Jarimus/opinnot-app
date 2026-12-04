@@ -1,7 +1,7 @@
 const CATEGORY_COMMUNICATIONS = "communications";
 const CATEGORY_SCIENCES = "sciences";
 const CATEGORY_SOCIAL_STUDIES = "social_studies";
-const MANDATORY_COURSES_KEY = "mandatory";
+const MANDATORY_COURSES_KEY = "ytoMandatory";
 const ELECTIVE_COURSES_KEY = "elective"
 const VOCATIONAL_PROGRAM_KEY = "vocationalProgram";
 const NYO_MANDATORY_KEY = "nyoMandatory";
@@ -14,22 +14,22 @@ const HIKA_MANDATORY_KEY = "hikaMandatory";
 const HIKA_ELECTIVE_KEY = "hikaElective";
 const GRADES = ["", "Palautettu", "Valmis", "T1", "T2", "H3", "H4", "K5"];
 
-const HIKA_MANDATORY = JSON.parse(localStorage.getItem(NYO_MANDATORY_KEY)) ?? [
+const HIKA_MANDATORY = JSON.parse(localStorage.getItem(HIKA_MANDATORY_KEY)) ?? [
     {
-        "name": "Hius- ja kauneudenhoitoalan asiakaspalvelu ja myyntityö",
+        "name": "Asiakaspalvelu ja myyntityö",
         "id": "hika1",
         "grade": "",
         "osp": 10
     },
     {
-        "name": "Hyvinvoinnin ja toimintakyvyn edistäminen",
+        "name": "Yrittäjämäinen toiminta",
         "id": "hika2",
         "grade": "",
         "osp": 10
     },
 ]
 
-const SOTE_MANDATORY = JSON.parse(localStorage.getItem(NYO_MANDATORY_KEY)) ?? [
+const SOTE_MANDATORY = JSON.parse(localStorage.getItem(SOTE_MANDATORY_KEY)) ?? [
     {
         "name": "Asiakkaan kohtaaminen ja ohjaaminen",
         "id": "sote1",
@@ -47,12 +47,6 @@ const SOTE_MANDATORY = JSON.parse(localStorage.getItem(NYO_MANDATORY_KEY)) ?? [
         "id": "sote3",
         "grade": "",
         "osp": 10
-    },
-    {
-        "name": "Osaamisalan pakolliset tutkinnon osat",
-        "id": "sote4",
-        "grade": "",
-        "osp": 60
     }
 ]
 
@@ -137,12 +131,18 @@ const LAO_ELECTIVES = JSON.parse(localStorage.getItem(LAO_ELECTIVE_KEY)) ?? [
         "id": "laoElective2",
         "grade": "",
         "osp": ""
+    },
+    {
+        "name": "",
+        "id": "laoElective3",
+        "grade": "",
+        "osp": ""
     }
 ]
 
-const SOTE_ELECTIVES = JSON.parse(localStorage.getItem(LAO_ELECTIVE_KEY)) ?? [
+const SOTE_ELECTIVES = JSON.parse(localStorage.getItem(SOTE_ELECTIVE_KEY)) ?? [
     {
-        "name": "",
+        "name": "Osaamisalakohtaiset pakolliset (60-75 osp)",
         "id": "soteElective1",
         "grade": "",
         "osp": ""
@@ -161,7 +161,7 @@ const SOTE_ELECTIVES = JSON.parse(localStorage.getItem(LAO_ELECTIVE_KEY)) ?? [
     }
 ]
 
-const HIKA_ELECTIVES = JSON.parse(localStorage.getItem(LAO_ELECTIVE_KEY)) ?? [
+const HIKA_ELECTIVES = JSON.parse(localStorage.getItem(HIKA_ELECTIVE_KEY)) ?? [
     {
         "name": "",
         "id": "hikaElective1",
@@ -183,6 +183,12 @@ const HIKA_ELECTIVES = JSON.parse(localStorage.getItem(LAO_ELECTIVE_KEY)) ?? [
     {
         "name": "",
         "id": "hikaElective4",
+        "grade": "",
+        "osp": ""
+    },
+    {
+        "name": "",
+        "id": "hikaElective5",
         "grade": "",
         "osp": ""
     }
@@ -541,7 +547,8 @@ function addVocationalElectiveToTable(course, storageKey, courses) {
     const ospInput = document.createElement("input");
     ospInput.type = "number";
     ospInput.min = "0";
-    ospInput.step = "0.5";
+    ospInput.max = "99";
+    ospInput.step = "5";
     ospInput.placeholder = "-";
     ospInput.value = course.osp;
     ospInput.addEventListener("input", () => {
@@ -603,14 +610,8 @@ function populateVocationalsTable() {
 function configureResetButton() {
     const resetProgressButton = document.getElementById("resetProgressBtn");
     resetProgressButton.addEventListener("click", (e) => {
-        if (confirm("Nollataanko kaikki kurssitiedot?")) {
-            localStorage.removeItem(MANDATORY_COURSES_KEY);
-            localStorage.removeItem(ELECTIVE_COURSES_KEY);
-            localStorage.removeItem(VOCATIONAL_PROGRAM_KEY);
-            localStorage.removeItem(NYO_MANDATORY_KEY);
-            localStorage.removeItem(LAO_MANDATORY_KEY);
-            localStorage.removeItem(NYO_ELECTIVE_KEY);
-            localStorage.removeItem(LAO_ELECTIVE_KEY);
+        if (confirm("Nollataanko kaikki tiedot?")) {
+            localStorage.clear();
             calculateTotals();
             location.reload();
         }
