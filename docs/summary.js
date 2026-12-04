@@ -1,33 +1,25 @@
+function sumCompletedOsp(courses, fallbackToZero = false) {
+    return courses.reduce((total, course) => {
+        if (course.grade === "") {
+            return total;
+        }
+        const osp = Number(course.osp);
+        return total + (fallbackToZero ? osp || 0 : osp);
+    }, 0);
+}
+
 function calculateTotals() {
-    var completedMandatoryOsp = 0
-    var completedElectiveOsp = 0
-    MANDATORY_COURSES.forEach(course => {
-        var completed = course.grade !== "" ? Number(course.osp) : 0;
-        completedMandatoryOsp += completed;
-    });
+    const completedMandatoryOsp = sumCompletedOsp(MANDATORY_COURSES);
+    const completedElectiveOsp = sumCompletedOsp(ELECTIVE_COURSES);
+    const selectedProgram = VOCATIONAL_PROGRAMS[localStorage.getItem(STORAGE_KEYS.vocationalProgram)];
+    const completedVocationalOsp = selectedProgram
+        ? sumCompletedOsp(selectedProgram.courses.concat(selectedProgram.electives), true)
+        : 0;
 
-    ELECTIVE_COURSES.forEach(course => {
-        var completed = course.grade !== "" ? Number(course.osp) : 0;
-        completedElectiveOsp += completed;
-    })
-
-    var completedVocationalOsp = 0;
-    const selectedProgram = VOCATIONAL_PROGRAMS[localStorage.getItem(VOCATIONAL_PROGRAM_KEY)];
-
-    if (selectedProgram) {
-        selectedProgram.courses.concat(selectedProgram.electives).forEach(course => {
-            if (course.grade !== "") {
-                completedVocationalOsp += Number(course.osp) || 0;
-            }
-        });
-    }
-
-    vocationalSummary = document.getElementById("vocationalSummary");
-    vocationalSummary.textContent = `Ammatilliset opinnot: ${completedVocationalOsp} / 145 osp`;
-
-    mandatorySummary = document.getElementById("mandatorySummary");
-    mandatorySummary.textContent = `Pakolliset ytot: ${completedMandatoryOsp} / 26 osp`;
-
-    electiveSummary = document.getElementById("electiveSummary");
-    electiveSummary.textContent = `Valinnaiset ytot: ${completedElectiveOsp} / 9 osp`;
+    document.getElementById("vocationalSummary").textContent =
+        `Ammatilliset opinnot: ${completedVocationalOsp} / 145 osp`;
+    document.getElementById("mandatorySummary").textContent =
+        `Pakolliset ytot: ${completedMandatoryOsp} / 26 osp`;
+    document.getElementById("electiveSummary").textContent =
+        `Valinnaiset ytot: ${completedElectiveOsp} / 9 osp`;
 }

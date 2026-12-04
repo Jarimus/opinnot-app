@@ -15,6 +15,37 @@ input {
   width: 100%;
 }
 
+.name-column .name-text {
+  margin-right: 0.35rem;
+}
+
+.edit-name-button,
+.confirm-name-button {
+  width: auto;
+  margin: 0;
+  padding: 0 0.3rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.name-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.name-column [hidden] {
+  display: none;
+}
+
+.name-edit input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
 .osp-column {
   text-align: center;
   width: min-content;
