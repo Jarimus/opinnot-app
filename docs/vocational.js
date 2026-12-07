@@ -16,7 +16,7 @@ function createVocationalOspCell(course, storageKey, courses) {
     input.placeholder = "-";
     input.value = course.osp;
     input.addEventListener("input", () => {
-        course.osp = input.value;
+        course.osp = Number(input.value);
         saveCourses(storageKey, courses);
         calculateTotals();
     });

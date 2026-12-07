@@ -16,14 +16,12 @@ function createElectiveOspCell(course) {
         const option = document.createElement("option");
         option.value = osp;
         option.textContent = osp;
-        if (osp === 1.5) {
-            option.selected = "selected";
-        }
         select.appendChild(option);
     });
+    select.value = course.osp;
 
     cell.addEventListener("change", () => {
-        course.osp = select.value;
+        course.osp = Number(select.value);
         saveCourses(STORAGE_KEYS.elective, ELECTIVE_COURSES);
         calculateTotals();
     });
