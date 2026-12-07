@@ -8,9 +8,14 @@ function createTextCell(className, text) {
 function createGradeSelect(course, storageKey, courses) {
     const select = document.createElement("select");
     select.addEventListener("change", () => {
+        const previousGrade = course.grade;
         course.grade = select.value;
         saveCourses(storageKey, courses);
         calculateTotals();
+
+        if (previousGrade === "" && select.value !== "") {
+            launchFireworks(select);
+        }
     });
     GRADES.forEach(grade => {
         const option = document.createElement("option");
