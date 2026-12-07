@@ -16,7 +16,7 @@ function configureDetailsAccordion() {
     });
 }
 
-configureDetailsAccordion();
+// configureDetailsAccordion();
 
 configureThemeButton();
 
