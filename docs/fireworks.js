@@ -1,6 +1,6 @@
 const FIREWORKS_GRAVITY = 900;
 const FIREWORKS_MAX_SPARKS = 1600;
-const FIREWORKS_EDGE_MARGIN = 60;
+const FIREWORKS_EDGE_MARGIN = 100;
 
 let fireworksCanvas = null;
 let fireworksContext = null;
@@ -62,16 +62,16 @@ function launchFireworks(originElement) {
 
     const width = window.innerWidth;
     const height = window.innerHeight;
-    const originX = getFireworksOriginX(originElement, width);
+    const originX = width / 2;
     const baseHue = Math.random() * 360;
 
-    for (let index = 0; index < 3; index += 1) {
+    for (let index = 0; index < 5; index += 1) {
         const x = clamp(
-            originX + (index - 1) * (60 + Math.random() * 70),
+            originX + (index - 2) * (100 + Math.random() * 100),
             FIREWORKS_EDGE_MARGIN,
             width - FIREWORKS_EDGE_MARGIN
         );
-        const targetY = height * (0.18 + Math.random() * 0.25);
+        const targetY = height * (0.1 + Math.random() * 0.5);
         fireworksRockets.push(createRocket(x, targetY, baseHue + index * 32));
     }
 
@@ -79,21 +79,6 @@ function launchFireworks(originElement) {
         fireworksLastTimestamp = performance.now();
         fireworksAnimationFrame = requestAnimationFrame(stepFireworks);
     }
-}
-
-function getFireworksOriginX(originElement, width) {
-    const fallback = width / 2;
-
-    if (!originElement || typeof originElement.getBoundingClientRect !== "function") {
-        return fallback;
-    }
-
-    const rect = originElement.getBoundingClientRect();
-    if (!rect || rect.width === 0) {
-        return fallback;
-    }
-
-    return clamp(rect.left + rect.width / 2, FIREWORKS_EDGE_MARGIN, width - FIREWORKS_EDGE_MARGIN);
 }
 
 function clamp(value, minimum, maximum) {
