@@ -1,7 +1,7 @@
 {
   "name": "Opinnot-app",
   "short_name": "Opinnot-app",
-  "start_url": "/",
+  "start_url": "/index.html",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#6A3DBB",
